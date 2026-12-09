@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RoomSync | Create account</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/login.css" />
+</head>
+<body>
+  <div class="split">
+
+    <!-- Left green panel (same as the login page) -->
+    <aside class="intro">
+      <p class="intro-uni">Central Mindanao University</p>
+
+      <div class="intro-body">
+        <h2 class="intro-title">Room use, clearly coordinated.</h2>
+        <p class="intro-text">A dedicated workspace for classroom schedules and room-use requests in the CISC Department.</p>
+        <hr class="intro-divider" />
+
+        <ul class="intro-list">
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M22 6l-10 7L2 6"/></svg>
+            <div>
+              <strong>Use your CMU email</strong>
+              <span>Only @cmu.edu.ph institutional accounts can sign up.</span>
+            </div>
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+            <div>
+              <strong>Sign up as Student or Faculty</strong>
+              <span>Registrar access is assigned only by the Registrar.</span>
+            </div>
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <div>
+              <strong>Your password is protected</strong>
+              <span>Passwords are hashed and never stored as plain text.</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="intro-foot">
+        <p>CISC Department • CMU</p>
+        <p class="intro-foot-small">Philippines</p>
+      </div>
+    </aside>
+
+    <!-- Right: sign-up card -->
+    <main class="login-pane">
+      <div class="card">
+        <header class="brand">
+          <img src="images/logo.png" alt="Central Mindanao University logo" class="logo" />
+          <h1 class="product-name">RoomSync</h1>
+          <p class="product-subtitle">CISC Department Room Management System</p>
+        </header>
+
+        <form class="form" id="signup-form" novalidate>
+          <h2 class="form-title">Create your account</h2>
+          <p class="form-sub">* Required fields</p>
+
+          <div class="field">
+            <label for="full-name">Full name <span aria-hidden="true">*</span></label>
+            <input type="text" id="full-name" placeholder="e.g. Juan Dela Cruz" autocomplete="name" maxlength="100" />
+            <p class="field-error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="email">CMU institutional email <span aria-hidden="true">*</span></label>
+            <input type="email" id="email" placeholder="yourname@cmu.edu.ph" autocomplete="email" maxlength="100" />
+            <p class="field-error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="password">Password <span aria-hidden="true">*</span></label>
+            <div class="password-wrap">
+              <input type="password" id="password" placeholder="At least 8 characters" autocomplete="new-password" />
+              <button type="button" class="show-btn" id="toggle-pw" aria-label="Show password">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                <span id="toggle-pw-text">Show</span>
+              </button>
+            </div>
+            <p class="field-hint">Use at least 8 characters with letters and numbers.</p>
+            <p class="field-error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="password2">Confirm password <span aria-hidden="true">*</span></label>
+            <input type="password" id="password2" placeholder="Re-enter your password" autocomplete="new-password" />
+            <p class="field-error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="role">I am a <span aria-hidden="true">*</span></label>
+            <select id="role">
+              <option value="student" selected>Student</option>
+              <option value="faculty">Faculty</option>
+            </select>
+          </div>
+
+          <!-- Student-only fields: hidden when Faculty is chosen -->
+          <div class="field-row" id="student-fields">
+            <div class="field">
+              <label for="student-id">Student ID <span class="optional">(optional)</span></label>
+              <input type="text" id="student-id" placeholder="e.g. 2023302010" maxlength="20" />
+            </div>
+            <div class="field">
+              <label for="year-level">Year level <span class="optional">(optional)</span></label>
+              <select id="year-level">
+                <option value="">Select year level</option>
+                <option>1st Year</option>
+                <option>2nd Year</option>
+                <option>3rd Year</option>
+                <option>4th Year</option>
+                <option>5th Year</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="dept">Department / program <span class="optional">(optional)</span></label>
+            <input type="text" id="dept" placeholder="e.g. BSIT or CISC Department" maxlength="100" />
+          </div>
+
+          <button type="submit" class="btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M1 21c0-4 4-6 8-6s8 2 8 6"/><path d="M19 8v6M16 11h6"/></svg>
+            Create Account
+          </button>
+
+          <!-- Error alert: shown by the script when sign-up fails -->
+          <div class="alert" id="signup-error" role="alert" hidden>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+            <div>
+              <p class="alert-title">Unable to create account</p>
+              <p class="alert-text"></p>
+            </div>
+          </div>
+        </form>
+
+        <p class="switch-link">Already have an account? <a href="index.html">Sign in</a></p>
+      </div>
+
+      <p class="assist">For account assistance, contact the CISC Department.</p>
+    </main>
+  </div>
+
+  <script>
+    // Backend URL (same as js/api.js)
+    const API_BASE = window.ROOMSYNC_API || 'http://localhost:3000/api';
+
+    const form = document.getElementById('signup-form');
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const alertBox = document.getElementById('signup-error');
+    const alertText = alertBox.querySelector('.alert-text');
+
+    const nameInput = document.getElementById('full-name');
+    const emailInput = document.getElementById('email');
+    const pw = document.getElementById('password');
+    const pw2 = document.getElementById('password2');
+
+    // Show / hide password
+    const pwText = document.getElementById('toggle-pw-text');
+    document.getElementById('toggle-pw').addEventListener('click', () => {
+      const hidden = pw.type === 'password';
+      pw.type = pw2.type = hidden ? 'text' : 'password';
+      pwText.textContent = hidden ? 'Hide' : 'Show';
+    });
+
+    // Student ID and year level only apply to students
+    const roleSel = document.getElementById('role');
+    const studentFields = document.getElementById('student-fields');
+    // (style.display, because .field-row's display:grid would override the hidden attribute)
+    roleSel.addEventListener('change', () => { studentFields.style.display = roleSel.value === 'student' ? '' : 'none'; });
+
+    // Shows (or clears, when message is empty) the error under one field
+    function fieldError(input, message) {
+      const p = input.closest('.field').querySelector('.field-error');
+      input.classList.toggle('invalid', !!message);
+      p.textContent = message || '';
+      p.hidden = !message;
+      return !message;
+    }
+
+    // Same rules as the backend (backend/src/utils/validators.js)
+    const isCmuEmail = (e) => /^[a-zA-Z0-9._-]+@cmu\.edu\.ph$/.test(e);
+    const isStrongPassword = (p) => p.length >= 8 && /[a-zA-Z]/.test(p) && /[0-9]/.test(p);
+
+    function validate() {
+      const name = nameInput.value.trim();
+      const email = emailInput.value.trim().toLowerCase();
+      let ok = true;
+      ok = fieldError(nameInput, name ? '' : 'Full name is required.') && ok;
+      ok = fieldError(emailInput,
+        !email ? 'Email is required.' :
+        !isCmuEmail(email) ? 'Use your CMU institutional email (@cmu.edu.ph).' : '') && ok;
+      ok = fieldError(pw,
+        !pw.value ? 'Password is required.' :
+        !isStrongPassword(pw.value) ? 'Password must be at least 8 characters and have letters and numbers.' : '') && ok;
+      ok = fieldError(pw2,
+        !pw2.value ? 'Please confirm your password.' :
+        pw2.value !== pw.value ? 'Passwords do not match.' : '') && ok;
+      return ok;
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      alertBox.hidden = true;
+      if (!validate()) return;
+
+      const email = emailInput.value.trim().toLowerCase();
+      const isStudent = roleSel.value === 'student';
+      const body = {
+        full_name: nameInput.value.trim(),
+        email,
+        password: pw.value,
+        role: roleSel.value,
+        student_id: isStudent ? document.getElementById('student-id').value.trim() : '',
+        year_level: isStudent ? document.getElementById('year-level').value : '',
+        dept_program: document.getElementById('dept').value.trim()
+      };
+
+      submitBtn.disabled = true;
+      let json;
+      try {
+        const res = await fetch(API_BASE + '/auth/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body)
+        });
+        json = await res.json();
+      } catch (err) {
+        json = { success: false, message: 'Cannot reach the RoomSync server. Make sure the backend is running.' };
+      }
+      submitBtn.disabled = false;
+
+      if (json.success) {
+        // Back to the login page with a success message and the email filled in
+        window.location.href = 'index.html?registered=' + encodeURIComponent(email);
+      } else {
+        if (/already registered/i.test(json.message || '')) fieldError(emailInput, json.message);
+        alertText.textContent = json.message || 'Please review your details and try again.';
+        alertBox.hidden = false;
+      }
+    });
+
+    // Clear a field's error as soon as the person types again
+    [nameInput, emailInput, pw, pw2].forEach(input =>
+      input.addEventListener('input', () => fieldError(input, '')));
+  </script>
+</body>
+</html>

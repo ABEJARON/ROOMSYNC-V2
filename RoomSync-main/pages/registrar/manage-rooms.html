@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RoomSync | Manage Rooms</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../css/layout.css" />
+  <link rel="stylesheet" href="../../css/components.css" />
+</head>
+<body data-root="../../" data-active="pages/registrar/manage-rooms.html" data-roles="registrar">
+  <div class="app">
+    <!-- Sidebar and top bar are filled in by js/sidebar.js -->
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <div class="main">
+      <header class="topbar" id="topbar"></header>
+
+      <main class="content">
+<div class="page-head"><div><h1 class="page-title">Manage Rooms</h1><p class="page-subtitle">Maintain verified department room records. Do not infer inventory from schedules.</p></div><div class="head-actions"><button type="button" class="btn-primary" id="add-room"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Add Room</button></div></div><div class="layout-main-side" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)"><div class="stack"><section class="panel "><div class="panel-head"><div><h2 class="panel-title">Department inventory</h2></div><span class="badge gray">Not configured</span></div><div class="field "><label>Search rooms</label><input class="control " type="text" placeholder="Search room name or number" /></div><div class="mt"><div class="table-wrap"><table><thead><tr><th>Room Number / Name</th><th>Location</th><th>Room Type</th><th>Status</th><th>Actions</th></tr></thead></table><div class="empty-state"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg><strong>No room records available</strong><span>Add only room information verified by the department.</span></div><div class="table-foot"><span>No records to display</span><span class="pager"><span>Previous</span><span>/</span><span>Next</span></span></div></div></div><div class="row-actions"><span>Record actions</span><div class="head-actions"><button type="button" class="btn-outline" disabled >View</button><button type="button" class="btn-outline" disabled >Edit</button><button type="button" class="btn-outline" disabled >Deactivate</button></div></div></section><section class="panel "><div class="panel-head"><div><h2 class="panel-title">Confirm room deactivation</h2></div></div><p class="inline-note" style="margin-bottom:12px">Room: No room selected. Confirm before changing its status to inactive. Review affected schedules and reservations before proceeding.</p><div class="head-actions"><button type="button" class="btn-outline" disabled >Confirm Deactivation</button><button type="button" class="btn-outline" >Cancel</button></div></section></div><div><section class="panel "><div class="panel-head"><div><h2 class="panel-title">Add / Edit Room</h2><p class="panel-sub">Add mode • * Required field</p></div></div><form id="room-form" novalidate><div class="form-grid"><div class="field "><label>Room identifier / name *</label><input class="control " type="text" placeholder="Enter unique room number or name" id="room-id" /><p class="field-error" hidden>Identifier is required and must not duplicate an existing room.</p></div><div class="field "><label>Building / location</label><input class="control " type="text" placeholder="Enter recorded location" /></div><div class="field "><label>Room type (optional)</label><input class="control " type="text" placeholder="Enter room type" /></div><div class="field "><label>Description (optional)</label><textarea class="control " placeholder="Add room details"></textarea></div><div class="field"><label>Status</label><div class="seg"><button type="button" class="active">Active</button><button type="button">Inactive</button></div></div><div class="info-box "><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><div><strong>Save validation</strong>Duplicate identifiers cannot be saved.</div></div><div class="toolbar" style="align-items:center"><button type="submit" class="btn-primary">Save Room</button><button type="button" class="btn-outline" type="reset">Cancel</button></div><div id="room-saved" hidden><div class="alert alert-success" ><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><div>Room record saved. (Demo only: nothing is stored until the backend is connected.)</div></div></div><p class="inline-note">Success state: “Room record saved.” The register refreshes after a successful save.</p></div></form></section></div></div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../../js/sidebar.js"></script>
+  <script src="../../js/api.js"></script>
+  <script src="../../js/common.js"></script>
+  <script src="../../js/manage-rooms.js"></script>
+</body>
+</html>

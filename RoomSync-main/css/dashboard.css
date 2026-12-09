@@ -1,0 +1,4 @@
+/* Dashboard pages only. Most styling lives in components.css */
+
+/* "Before requesting a room" button row */
+.btn-row { display: flex; flex-wrap: wrap; gap: 8px; }

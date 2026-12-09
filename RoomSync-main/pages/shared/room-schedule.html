@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RoomSync | Room Schedule</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../css/layout.css" />
+  <link rel="stylesheet" href="../../css/components.css" />
+</head>
+<body data-root="../../" data-active="pages/shared/room-schedule.html">
+  <div class="app">
+    <!-- Sidebar and top bar are filled in by js/sidebar.js -->
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <div class="main">
+      <header class="topbar" id="topbar"></header>
+
+      <main class="content">
+<div class="page-head"><div><h1 class="page-title">Room Schedule</h1><p class="page-subtitle">View recorded schedules and verified availability without private requester details.</p></div><div class="head-actions"><button type="button" class="btn-outline" disabled >Request This Room</button></div></div><section class="panel "><div class="toolbar"><div class="field" style="min-width:230px"><label>Room</label><select class="control"><option value="">Select room</option></select></div><div class="field" style="min-width:170px"><label>Date</label><select class="control" data-fill="dates"><option value="">Select date</option></select></div><button type="button" class="btn-outline" ><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>Previous</button><button type="button" class="btn-outline" >Today</button><button type="button" class="btn-outline" ><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>Next</button><div class="seg"><button class="active">Day</button><button>Week</button><button>List</button></div></div></section><div class="layout-main-side"><section class="panel "><div class="panel-head"><div><h2 class="panel-title">Daily schedule</h2><p class="panel-sub">Select a recorded room and date to begin.</p></div></div><div class="table-wrap"><div class="sched-head"><span>Time</span><span>Schedule / source</span></div><div class="sched-row"><span>8:00 AM</span><span>Schedule not verified</span></div><div class="sched-row"><span>10:00 AM</span><span>Schedule not verified</span></div><div class="sched-row"><span>12:00 PM</span><span>Schedule not verified</span></div><div class="sched-row"><span>2:00 PM</span><span>Schedule not verified</span></div><div class="sched-row"><span>4:00 PM</span><span>Schedule not verified</span></div></div><div class="legend" style="margin-top:14px"><span>Legend</span><span class="badge gray">Imported class</span><span class="badge approved">Approved reservation</span><span class="badge conflict">Conflict</span></div><p class="legend-note">Time labels are a viewing grid, not scheduled events or available slots.</p></section><div class="stack"><section class="panel "><div class="panel-head"><div><h2 class="panel-title">Period availability</h2></div></div><p style="color:#8A6410;font-weight:600;font-size:13px;display:flex;align-items:center;gap:8px;margin-bottom:10px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg>Unknown / Needs Review</p><p class="panel-text" style="margin-top:0">No verified schedule data is available for the selected room and period.</p><div class="alert alert-warn" ><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg><div>Do not treat an empty timetable as free time.</div></div></section><section class="panel "><div class="panel-head"><div><h2 class="panel-title">Schedule sources</h2></div></div><p class="panel-text">Imported class schedules and approved RoomSync reservations are checked together.</p><p class="panel-text">Only activity, time and source are shown here. Private student request details are not displayed.</p></section></div></div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../../js/sidebar.js"></script>
+  <script src="../../js/api.js"></script>
+  <script src="../../js/common.js"></script>
+  <script src="../../js/room-schedule.js"></script>
+</body>
+</html>

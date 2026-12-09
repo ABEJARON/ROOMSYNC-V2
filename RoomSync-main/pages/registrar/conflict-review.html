@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RoomSync | Conflict Review</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../css/layout.css" />
+  <link rel="stylesheet" href="../../css/components.css" />
+</head>
+<body data-root="../../" data-active="pages/registrar/conflict-review.html" data-roles="registrar">
+  <div class="app">
+    <!-- Sidebar and top bar are filled in by js/sidebar.js -->
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <div class="main">
+      <header class="topbar" id="topbar"></header>
+
+      <main class="content">
+<div class="page-head"><div><h1 class="page-title">Conflict Review</h1><p class="page-subtitle">Investigate overlapping periods and consider a safe alternative before deciding.</p></div><div class="head-actions"><a class="btn-primary" href="request-review.html" >Open Request</a></div></div><div class="mt-lg"><div class="alert alert-warn" ><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg><div><strong>Illustrative example — not official records</strong>The example below shows a time overlap in the same unspecified room. No official request, event or assignment is represented.</div></div></div><div class="layout-main-side"><section class="panel "><div class="panel-head"><div><h2 class="panel-title">Room-time overlap</h2></div><span class="badge conflict">Conflict Detected</span></div><div class="kv-grid "><div><div class="kv-label">Related request</div><div class="kv-value">Not issued (illustrative request)</div></div><div><div class="kv-label">Activity</div><div class="kv-value">Research presentation (illustrative)</div></div><div><div class="kv-label">Room</div><div class="kv-value">Same room • unspecified</div></div><div><div class="kv-label">Category / date</div><div class="kv-value">Room-time overlap / 18 November 2026</div></div></div><div class="timeline"><div class="tl-axis"><span>10:00 AM</span><span>11:00 AM</span><span>12:00 PM</span><span>1:00 PM</span></div><div class="tl-track"><div class="tl-bar tl-existing">Existing event • 10:00 AM–12:00 PM</div><div class="tl-bar tl-requested">Requested • 11:00 AM–1:00 PM</div></div><div class="tl-overlap">Overlap: 11:00 AM–12:00 PM</div></div><div class="kv-grid "><div><div class="kv-label">Existing event / source</div><div class="kv-value">Illustrative class event / ISMS file import</div></div><div><div class="kv-label">Requested period / source</div><div class="kv-value">Illustrative request / RoomSync request</div></div></div><div class="mt-lg"><div class="alert alert-error" ><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg><div>The requested start is before the existing end, and the requested end is after the existing start. Matching dates alone is not enough to detect a conflict.</div></div></div></section><div class="stack"><section class="panel "><div class="panel-head"><div><h2 class="panel-title">Resolve before approval</h2></div></div><p class="panel-text" style="margin-top:0">Select another verified room or adjust the final date and time, then run the conflict check again.</p><p class="panel-text">Alternative room / time options are unavailable until department records are connected.</p><a class="btn-outline" href="room-schedules-management.html" ><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16"/><path d="M3 21h18"/><path d="M15 8h3a1 1 0 0 1 1 1v12"/></svg>View Room Schedule</a><div class="mt-lg"><div class="info-box "><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><div>Do not automatically reject a request when an alternative can resolve the conflict.</div></div></div></section><section class="panel "><div class="panel-head"><div><h2 class="panel-title">Check coverage</h2></div></div><p class="panel-text" style="margin-top:0">Room checks compare imported class schedules and approved RoomSync reservations.</p><p class="panel-text">Faculty and student timetable conflicts can be checked only when imported fields support those checks.</p><span class="badge needs">Availability needs verification</span></section></div></div><div class="legend"><span>Legend</span><span class="badge available">No Conflict Detected</span><span class="badge conflict">Conflict Detected</span><span class="badge needs">Needs Review</span></div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../../js/sidebar.js"></script>
+  <script src="../../js/api.js"></script>
+  <script src="../../js/common.js"></script>
+  <script src="../../js/conflict-review.js"></script>
+</body>
+</html>

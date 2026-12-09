@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RoomSync | Manage Users</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../css/layout.css" />
+  <link rel="stylesheet" href="../../css/components.css" />
+</head>
+<body data-root="../../" data-active="pages/registrar/manage-users.html" data-roles="registrar">
+  <div class="app">
+    <!-- Sidebar and top bar are filled in by js/sidebar.js -->
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <div class="main">
+      <header class="topbar" id="topbar"></header>
+
+      <main class="content">
+        <div class="page-head">
+          <div>
+            <h1 class="page-title">Manage Users</h1>
+            <p class="page-subtitle">View registered accounts and assign Student, Faculty, or Registrar roles.</p>
+          </div>
+        </div>
+
+        <div class="layout-main-side" style="grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)">
+          <!-- Left: user list -->
+          <div class="stack">
+            <section class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title">Registered accounts</h2>
+                  <p class="panel-sub">Select a user to review or change their role.</p>
+                </div>
+                <span class="badge gray" id="user-count">Loading…</span>
+              </div>
+
+              <div class="toolbar">
+                <div class="field" style="flex:1;min-width:200px">
+                  <label for="user-search">Search users</label>
+                  <input class="control" type="text" id="user-search" placeholder="Search name, email, or student ID" />
+                </div>
+                <div class="field" style="min-width:0">
+                  <label>Role</label>
+                  <div class="seg" id="role-filter">
+                    <button type="button" class="active" data-role="">All</button>
+                    <button type="button" data-role="student">Student</button>
+                    <button type="button" data-role="faculty">Faculty</button>
+                    <button type="button" data-role="registrar">Registrar</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt">
+                <div class="table-wrap" id="user-table">
+                  <table>
+                    <thead>
+                      <tr><th>Name</th><th>Email</th><th>Student ID</th><th>Program / Year</th><th>Role</th><th>Action</th></tr>
+                    </thead>
+                  </table>
+                  <div class="empty-state">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M1 21c0-4 4-6 8-6s8 2 8 6"/><path d="M17 11a4 4 0 0 0 0-8M23 21c0-3-2-5-5-5.7"/></svg>
+                    <strong>No users found</strong>
+                    <span>Accounts appear here after people sign up with their CMU email.</span>
+                  </div>
+                  <div class="table-foot"><span>No records to display</span></div>
+                </div>
+              </div>
+              <div id="list-alert" class="mt" hidden></div>
+            </section>
+          </div>
+
+          <!-- Right: change role -->
+          <div class="stack">
+            <section class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title">Change role</h2>
+                  <p class="panel-sub" id="role-sub">No user selected</p>
+                </div>
+              </div>
+
+              <div class="kv-grid">
+                <div><div class="kv-label">Name</div><div class="kv-value" id="sel-name">—</div></div>
+                <div><div class="kv-label">Email</div><div class="kv-value" id="sel-email">—</div></div>
+                <div><div class="kv-label">Current role</div><div class="kv-value" id="sel-role">—</div></div>
+              </div>
+
+              <div class="field mt-lg">
+                <label>New role</label>
+                <div class="seg" id="role-pick">
+                  <button type="button" data-role="student" disabled>Student</button>
+                  <button type="button" data-role="faculty" disabled>Faculty</button>
+                  <button type="button" data-role="registrar" disabled>Registrar</button>
+                </div>
+              </div>
+
+              <div class="alert alert-warn mt" id="registrar-warn" hidden>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+                <div><strong>Full administrator access</strong>A Registrar can manage rooms, import schedules, approve or reject requests, and change other users' roles.</div>
+              </div>
+
+              <div class="toolbar mt" style="align-items:center">
+                <button type="button" class="btn-primary" id="save-role" disabled>Save Role</button>
+                <button type="button" class="btn-outline" id="cancel-role" disabled>Cancel</button>
+              </div>
+              <div id="role-alert" class="mt" hidden></div>
+            </section>
+
+            <section class="panel">
+              <div class="info-box">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+                <div>
+                  <strong>How roles work</strong>
+                  Everyone who signs up starts as Student. Only the Registrar can make an account Faculty or Registrar. You cannot change your own role. The user is notified when their role changes.
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../../js/sidebar.js"></script>
+  <script src="../../js/api.js"></script>
+  <script src="../../js/common.js"></script>
+  <script src="../../js/manage-users.js"></script>
+</body>
+</html>

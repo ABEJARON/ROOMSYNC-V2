@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RoomSync | Submission Confirmation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../css/layout.css" />
+  <link rel="stylesheet" href="../../css/components.css" />
+</head>
+<body data-root="../../" data-active="pages/student/my-reservations.html">
+  <div class="app">
+    <!-- Sidebar and top bar are filled in by js/sidebar.js -->
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <div class="main">
+      <header class="topbar" id="topbar"></header>
+
+      <main class="content">
+<div class="page-head"><div><h1 class="page-title">Submission Confirmation</h1><p class="page-subtitle">A submitted request remains pending until the registrar makes a decision.</p></div></div><div class="mt-lg" id="c-preview-warn"><div class="alert alert-warn" ><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg><div><strong>Illustrative submitted state — not official records</strong>This is a confirmation preview. No request has been submitted and no reference has been issued.</div></div></div><div class="layout-main-side"><section class="panel "><div class="success-head"><div class="success-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div><div><div class="success-title">Request submitted successfully</div><p class="panel-sub" id="c-message">Your room-use request has been sent for registrar review.</p></div></div><div class="ref-box"><div><div class="kv-label">Request reference number</div><div class="kv-value" style="margin-top:4px" id="c-ref">Generated after submission</div></div><span class="badge pending">Pending</span></div><div class="kv-grid"><div><div class="kv-label">Activity title</div><div class="kv-value"><span id="c-title">Research presentation (illustrative)</span></div></div><div><div class="kv-label">Activity type</div><div class="kv-value"><span id="c-type">Research Presentation</span></div></div><div><div class="kv-label">Requested date</div><div class="kv-value"><span id="c-date">18 November 2026 (illustrative)</span></div></div><div><div class="kv-label">Requested time</div><div class="kv-value"><span id="c-time">11:00 AM–1:00 PM (UTC+8)</span></div></div><div><div class="kv-label">Submission timestamp</div><div class="kv-value" id="c-submitted">Recorded when submitted</div></div><div><div class="kv-label">Final assigned room / time</div><div class="kv-value">Not assigned — pending review</div></div></div><div class="mt-lg"><div class="info-box "><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><div>Pending is not an approval. Your preferred room and time may change following schedule checks.</div></div></div><div class="head-actions mt-lg"><a class="btn-primary" href="my-reservations.html" ><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M9 12h6M9 16h6"/></svg>View My Requests</a><button type="button" class="btn-outline" id="cancel-request">Cancel Request</button></div></section><div><section class="panel "><div class="panel-head"><div><h2 class="panel-title">What happens next?</h2></div></div><ol class="numbered" style="margin-top:6px"><li><strong>Registrar review</strong>Your activity details and preferred schedule are reviewed.</li><li><strong>Schedule check</strong>The registrar verifies conflicts and selects a final assignment.</li><li><strong>Decision notification</strong>Track the decision and assigned room in My Reservation Requests.</li></ol></section><div style="margin-top:20px"><div class="info-box "><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><div>Your request details and decisions are visible only to your account and authorized personnel.</div></div></div></div></div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../../js/sidebar.js"></script>
+  <script src="../../js/api.js"></script>
+  <script src="../../js/common.js"></script>
+  <script src="../../js/submission-confirmation.js"></script>
+</body>
+</html>

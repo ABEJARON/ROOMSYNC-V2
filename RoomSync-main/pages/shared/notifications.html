@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RoomSync | Notifications</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../css/layout.css" />
+  <link rel="stylesheet" href="../../css/components.css" />
+</head>
+<body data-root="../../" data-active="pages/shared/notifications.html">
+  <div class="app">
+    <!-- Sidebar and top bar are filled in by js/sidebar.js -->
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <div class="main">
+      <header class="topbar" id="topbar"></header>
+
+      <main class="content">
+<div class="page-head"><div><h1 class="page-title">Notifications</h1><p class="page-subtitle">Updates about your own requests and account activity.</p></div><div class="head-actions"><div class="seg"><button class="active">All</button><button>Unread</button><button>Read</button></div></div></div><div class="mt-lg"><div class="info-box "><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><div>Current workspace: <span data-role-label>Student</span>. Registrar-only notification examples below are a separate role preview, not part of this account’s feed.</div></div></div><section class="panel "><div class="panel-head"><div><h2 class="panel-title">Your notifications</h2></div></div><div class="table-wrap"><table><thead><tr><th>Title</th><th>Message</th><th>Date / Time</th><th>Read Status</th><th>Destination</th></tr></thead></table><div class="empty-state"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg><strong>No notifications available</strong><span>Updates appear after a relevant account or request event.</span></div><div class="table-foot"><span>Only notifications authorized for the signed-in account are displayed.</span><span class="pager"><span>Previous</span><span>/</span><span>Next</span></span></div></div></section><div class="cols-2"><section class="panel "><div class="panel-head"><div><h2 class="panel-title">Student role preview</h2><p class="panel-sub">Notification-type previews • not a live feed</p></div></div><div class="notif-item"><div class="notif-top"><strong>Request submitted</strong><span>Unread • preview</span></div><div class="notif-desc">Your request is pending registrar review.</div><div class="notif-foot"><span>Date / time: —</span><a href="../student/my-reservations.html">My Reservation Requests →</a></div></div><div class="notif-item"><div class="notif-top"><strong>Request approved</strong><span>Unread • preview</span></div><div class="notif-desc">View the final assigned room, date and time.</div><div class="notif-foot"><span>Date / time: —</span><a href="../student/my-reservations.html">Request Details →</a></div></div><div class="notif-item"><div class="notif-top"><strong>Request rejected</strong><span>Unread • preview</span></div><div class="notif-desc">Reason (example): activity purpose needs clarification.</div><div class="notif-foot"><span>Date / time: —</span><a href="../student/my-reservations.html">Request Details →</a></div></div><div class="notif-item"><div class="notif-top"><strong>Assignment updated • if supported</strong><span>Unread • preview</span></div><div class="notif-desc">View the revised assignment and change details.</div><div class="notif-foot"><span>Date / time: —</span><a href="../student/my-reservations.html">Request Details →</a></div></div></section><section class="panel "><div class="panel-head"><div><h2 class="panel-title">Registrar role preview</h2><p class="panel-sub">Notification-type previews • not a live feed</p></div></div><div class="notif-item"><div class="notif-top"><strong>New room-use request</strong><span>Unread • preview</span></div><div class="notif-desc">A submitted request is ready for initial review.</div><div class="notif-foot"><span>Date / time: —</span><a href="../registrar/request-review.html">Room-use Requests →</a></div></div><div class="notif-item"><div class="notif-top"><strong>Schedule import completed</strong><span>Unread • preview</span></div><div class="notif-desc">View the imported file’s result and accepted records.</div><div class="notif-foot"><span>Date / time: —</span><a href="../registrar/schedule-import.html">Schedule Import →</a></div></div><div class="notif-item"><div class="notif-top"><strong>Import validation failed</strong><span>Unread • preview</span></div><div class="notif-desc">Review invalid rows and resolve file issues.</div><div class="notif-foot"><span>Date / time: —</span><a href="../registrar/schedule-import.html">Schedule Import →</a></div></div><div class="notif-item"><div class="notif-top"><strong>Conflict detected</strong><span>Unread • preview</span></div><div class="notif-desc">Investigate the overlapping room-time interval.</div><div class="notif-foot"><span>Date / time: —</span><a href="../registrar/conflict-review.html">Conflict Review →</a></div></div><div class="notif-item"><div class="notif-top"><strong>Request needs review</strong><span>Unread • preview</span></div><div class="notif-desc">Complete schedule checks before a decision.</div><div class="notif-foot"><span>Date / time: —</span><a href="../registrar/request-review.html">Room-use Requests →</a></div></div></section></div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../../js/sidebar.js"></script>
+  <script src="../../js/api.js"></script>
+  <script src="../../js/common.js"></script>
+  <script src="../../js/notifications.js"></script>
+</body>
+</html>

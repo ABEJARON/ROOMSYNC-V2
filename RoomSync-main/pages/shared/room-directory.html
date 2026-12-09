@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RoomSync | Room Directory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../css/layout.css" />
+  <link rel="stylesheet" href="../../css/components.css" />
+</head>
+<body data-root="../../" data-active="pages/shared/room-directory.html">
+  <div class="app">
+    <!-- Sidebar and top bar are filled in by js/sidebar.js -->
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <div class="main">
+      <header class="topbar" id="topbar"></header>
+
+      <main class="content">
+<div class="page-head"><div><h1 class="page-title">Room Directory</h1><p class="page-subtitle">Browse CISC rooms and check availability for your preferred period.</p></div></div><section class="panel "><div class="panel-head"><div><h2 class="panel-title">Find a room</h2><p class="panel-sub">Availability is checked against the selected date and time.</p></div></div><div class="form-grid g5"><div class="field "><label>Search rooms</label><input class="control " type="text" placeholder="Search room name or number" /></div><div class="field "><label>Selected date</label><select class="control" data-fill="dates"><option value="">Select date</option></select></div><div class="field "><label>Start time</label><select class="control" data-fill="times"><option value="">Select time</option></select></div><div class="field "><label>End time</label><select class="control" data-fill="times"><option value="">Select time</option></select></div><button type="button" class="btn-primary" style="height:36px">Check Availability</button></div><div class="mt"><div class="alert alert-warn" ><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg><div>Connect department records to view availability. Unverified periods are never shown as available.</div></div></div></section><section class="panel "><div class="panel-head"><div><h2 class="panel-title">Department room records</h2></div><span class="badge gray">Inventory not configured</span></div><div class="table-wrap"><table><thead><tr><th>Room Number / Name</th><th>Availability for selected period</th><th>View Schedule</th><th>Request This Room</th></tr></thead></table><div class="empty-state"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg><strong>No room records available</strong><span>Verified room inventory has not been added by the department.</span></div><div class="table-foot"><span>No records to display</span><span class="pager"><span>Previous</span><span>/</span><span>Next</span></span></div></div><div class="row-actions"><span>Actions available on each room record</span><div class="head-actions"><button type="button" class="btn-outline" disabled >View Schedule</button><button type="button" class="btn-outline" disabled >Request This Room</button></div></div><div class="legend"><span>Legend</span><span class="badge available">Available</span><span class="badge occupied">Scheduled / Occupied</span><span class="badge reserved">Reserved</span><span class="badge gray">Needs Review</span></div></section><div class="two-text"><div><strong>One room, one verified period</strong>A room may be available for one period and scheduled for another. Select a date, start time and end time before comparing rooms.</div><div><strong>A request is not a booking</strong>Room and time preferences are reviewed by the registrar. Final assignments appear in My Reservation Requests after approval.</div></div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../../js/sidebar.js"></script>
+  <script src="../../js/api.js"></script>
+  <script src="../../js/common.js"></script>
+  <script src="../../js/room-directory.js"></script>
+</body>
+</html>

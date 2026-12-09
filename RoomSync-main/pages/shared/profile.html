@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RoomSync | Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../css/layout.css" />
+  <link rel="stylesheet" href="../../css/components.css" />
+</head>
+<body data-root="../../" data-active="pages/shared/profile.html">
+  <div class="app">
+    <!-- Sidebar and top bar are filled in by js/sidebar.js -->
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <div class="main">
+      <header class="topbar" id="topbar"></header>
+
+      <main class="content">
+<div class="page-head"><div><h1 class="page-title">Profile</h1><p class="page-subtitle">Manage permitted account details. Your role is assigned by authorized personnel.</p></div></div><div class="layout-main-side" style="grid-template-columns:minmax(0,760px)"><div><section class="panel "><div class="panel-head"><div><h2 class="panel-title">Profile details</h2></div><span class="badge approved"><span data-role-label>Student</span> workspace</span></div><div class="avatar-row"><div class="avatar-lg"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div><div><strong style="font-size:13px">University account</strong><p class="panel-sub">Personal details are populated from your account when connected.</p></div></div><div class="form-grid"><div class="field "><label>Display name</label><input class="control " type="text" placeholder="Not provided by account" /></div><div class="field "><label>Email / username</label><div class="lock-wrap"><input class="control" type="text" value="Not provided by account" readonly /><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><p class="field-hint">Account identifiers are managed by authorized personnel.</p></div><div class="form-grid g2"><div class="field "><label>Assigned role</label><div class="lock-wrap"><input class="control" id="p-role" type="text" value="Student" readonly /><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div></div><div class="field "><label>Department / program</label><input class="control " type="text" placeholder="Not provided" /></div></div><div class="info-box "><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><div>You cannot change your assigned role or grant yourself registrar access.</div></div><div class="toolbar" style="align-items:center"><button type="button" class="btn-primary" >Save Changes</button><button type="button" class="btn-outline" data-logout><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg>Log Out</button></div></div></section><div class="cols-2" style="margin-top:20px"><div class="alert alert-success" ><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><div><strong>Success state</strong>Profile changes saved.</div></div><div class="alert alert-error" ><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg><div><strong>Error state</strong>Unable to save changes. Review details and try again.</div></div></div></div></div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../../js/sidebar.js"></script>
+  <script src="../../js/api.js"></script>
+  <script src="../../js/common.js"></script>
+  <script src="../../js/profile.js"></script>
+</body>
+</html>

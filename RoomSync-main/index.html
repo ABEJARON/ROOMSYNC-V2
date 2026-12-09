@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RoomSync | Sign in</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/login.css" />
+</head>
+<body>
+  <div class="split">
+
+    <!-- Left green panel -->
+    <aside class="intro">
+      <p class="intro-uni">Central Mindanao University</p>
+
+      <div class="intro-body">
+        <h2 class="intro-title">Room use, clearly coordinated.</h2>
+        <p class="intro-text">A dedicated workspace for classroom schedules and room-use requests in the CISC Department.</p>
+        <hr class="intro-divider" />
+
+        <ul class="intro-list">
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>
+            <div>
+              <strong>Browse room schedules</strong>
+              <span>Check recorded schedules before requesting a room.</span>
+            </div>
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M9 12h6M9 16h6"/></svg>
+            <div>
+              <strong>Submit a room-use request</strong>
+              <span>Send your preferred room and time for review.</span>
+            </div>
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>
+            <div>
+              <strong>Track the registrar's decision</strong>
+              <span>View your final assignment after approval.</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="intro-foot">
+        <p>CISC Department • CMU</p>
+        <p class="intro-foot-small">Philippines</p>
+      </div>
+    </aside>
+
+    <!-- Right: sign-in card -->
+    <main class="login-pane">
+      <div class="card">
+        <header class="brand">
+          <img src="images/logo.png" alt="Central Mindanao University logo" class="logo"
+           style="width:44px;height:44px;padding:4px;background:#fff;border-radius:50%;object-fit:contain;"/>
+          <h1 class="product-name">RoomSync</h1>
+          <p class="product-subtitle">CISC Department Room Management System</p>
+        </header>
+
+        <form class="form" id="login-form" novalidate>
+          <h2 class="form-title">Sign in to your account</h2>
+          <p class="form-sub">Use your assigned university account.</p>
+
+          <!-- Shown after a successful sign-up (signup.html redirects here with ?registered=email) -->
+          <div class="alert success" id="signup-success" role="status" hidden>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>
+            <div>
+              <p class="alert-title">Account created</p>
+              <p class="alert-text">You can now sign in with your new account.</p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="login-id">Email or username <span aria-hidden="true">*</span></label>
+            <input type="text" id="login-id" name="loginId" placeholder="Enter Institutional Email" autocomplete="username" />
+            <p class="field-error" id="id-error" hidden>Email or username is required.</p>
+          </div>
+
+          <div class="field">
+            <label for="password">Password <span aria-hidden="true">*</span></label>
+            <div class="password-wrap">
+              <input type="password" id="password" name="password" placeholder="Enter your password" autocomplete="current-password" />
+              <button type="button" class="show-btn" id="toggle-pw" aria-label="Show password">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                <span id="toggle-pw-text">Show</span>
+              </button>
+            </div>
+            <p class="field-error" id="pw-error" hidden>Password is required.</p>
+          </div>
+
+          <button type="submit" class="btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5M15 12H3"/></svg>
+            Login
+          </button>
+
+          <!-- Error alert: shown by the script after a failed login -->
+          <div class="alert" id="login-error" role="alert" hidden>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+            <div>
+              <p class="alert-title">Unable to sign in</p>
+              <p class="alert-text">Unable to sign in. Check your credentials and try again.</p>
+            </div>
+          </div>
+        </form>
+
+        <p class="switch-link">New to RoomSync? <a href="signup.html">Create an account</a></p>
+
+        <p class="role-note">Your assigned role determines your workspace. New accounts start as Student; Faculty and Registrar roles are assigned by authorized university personnel.</p>
+      </div>
+
+      <p class="assist">For account assistance, contact the CISC Department.</p>
+    </main>
+  </div>
+
+  <script>
+    // Show / hide password
+    const pw = document.getElementById('password');
+    const pwText = document.getElementById('toggle-pw-text');
+    document.getElementById('toggle-pw').addEventListener('click', () => {
+      const hidden = pw.type === 'password';
+      pw.type = hidden ? 'text' : 'password';
+      pwText.textContent = hidden ? 'Hide' : 'Show';
+    });
+
+    // Backend URL (same as js/api.js)
+    const API_BASE = window.ROOMSYNC_API || 'http://localhost:3000/api';
+
+    const form = document.getElementById('login-form');
+    const idInput = document.getElementById('login-id');
+    const idError = document.getElementById('id-error');
+    const pwError = document.getElementById('pw-error');
+    const alertBox = document.getElementById('login-error');
+
+    function setInvalid(input, message, show) {
+      input.classList.toggle('invalid', show);
+      message.hidden = !show;
+    }
+
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const alertText = alertBox.querySelector('.alert-text');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      alertBox.hidden = true;
+
+      const loginId = idInput.value.trim().toLowerCase();
+      const password = pw.value;
+
+      // 1. Required fields
+      setInvalid(idInput, idError, loginId === '');
+      setInvalid(pw, pwError, password === '');
+      if (loginId === '' || password === '') return;
+
+      // 2. Ask the backend (email, or just the name before the @)
+      submitBtn.disabled = true;
+      let json;
+      try {
+        const res = await fetch(API_BASE + '/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ login_id: loginId, password })
+        });
+        json = await res.json();
+      } catch (err) {
+        json = { success: false, message: 'Cannot reach the RoomSync server. Make sure the backend is running.' };
+      }
+      submitBtn.disabled = false;
+
+      if (json.success) {
+        // Save the token and who logged in so the other pages know the role
+        sessionStorage.setItem('roomsync_token', json.data.token);
+        sessionStorage.setItem('roomsync_user', JSON.stringify(json.data.user));
+        // Each role starts on its own dashboard (faculty uses the student pages)
+        window.location.href = json.data.user.role === 'registrar'
+          ? 'pages/registrar/dashboard.html'
+          : 'pages/student/dashboard.html';
+      } else {
+        alertText.textContent = json.message || 'Unable to sign in. Check your credentials and try again.';
+        alertBox.hidden = false;
+      }
+    });
+
+    // Coming from signup.html: show the success message and fill in the email
+    const registered = new URLSearchParams(location.search).get('registered');
+    if (registered) {
+      document.getElementById('signup-success').hidden = false;
+      idInput.value = registered;
+      pw.focus();
+    }
+
+    // Clear a field's error as soon as the person types again
+    idInput.addEventListener('input', () => setInvalid(idInput, idError, false));
+    pw.addEventListener('input', () => setInvalid(pw, pwError, false));
+  </script>
+</body>
+</html>

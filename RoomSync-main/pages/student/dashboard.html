@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RoomSync | Student Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../css/layout.css" />
+  <link rel="stylesheet" href="../../css/components.css" />
+  <link rel="stylesheet" href="../../css/dashboard.css" />
+</head>
+<body data-root="../../">
+  <div class="app">
+    <!-- Sidebar and top bar are filled in by js/sidebar.js -->
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <div class="main">
+      <header class="topbar" id="topbar"></header>
+
+      <main class="content">
+        <div class="welcome">
+          <div>
+            <h1 class="page-title">Welcome to RoomSync • CISC</h1>
+            <p class="page-subtitle">Classroom availability and schedule management</p>
+          </div>
+          <a class="btn-primary" href="request-room.html">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            Request a Room
+          </a>
+        </div>
+
+        <div class="meta-row">
+          <span class="meta-left">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <span>Availability as of: <span id="asof">—</span> • Philippine Standard Time (UTC+8)</span>
+          </span>
+          <span id="last-updated">Last updated: Not connected</span>
+        </div>
+
+        <!-- Filled in by js/dashboard.js -->
+        <section class="stats" id="stats"></section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Current Room Availability</h2>
+              <p class="panel-sub">Live availability will appear when room and schedule records are connected.</p>
+            </div>
+            <a class="btn-outline" href="../shared/room-directory.html">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16"/><path d="M3 21h18"/><path d="M15 8h3a1 1 0 0 1 1 1v12"/></svg>
+              Browse Room Directory
+            </a>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Room Number / Name</th>
+                  <th>Current Status</th>
+                  <th>Today's Schedule</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="room-rows"></tbody>
+            </table>
+
+            <div class="empty-state" id="empty-state">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>
+              <strong>No room records available</strong>
+              <span>Connect department records to view availability.</span>
+            </div>
+
+            <div class="table-foot">
+              <span id="record-count">No records to display</span>
+              <span class="pager"><span>Previous</span><span>/</span><span>Next</span></span>
+            </div>
+          </div>
+
+          <div class="legend">
+            <span>Legend</span>
+            <span class="badge available">Available</span>
+            <span class="badge occupied">Scheduled / Occupied</span>
+            <span class="badge reserved">Reserved</span>
+            <span class="badge unknown">Unknown / Needs Review</span>
+          </div>
+          <p class="legend-note">View Schedule appears for each recorded room. Missing schedules do not mean a room is available.</p>
+        </section>
+
+        <div class="bottom-row">
+          <section class="panel">
+            <h2 class="panel-title">Before requesting a room</h2>
+            <p class="panel-text">Browse a room, choose your preferred date and time, and submit the activity details. The registrar reviews every request before assigning a room.</p>
+            <div class="btn-row">
+              <a class="btn-outline" href="../shared/room-directory.html">Room Directory</a>
+              <a class="btn-outline" href="my-reservations.html">My Reservation Requests</a>
+            </div>
+          </section>
+
+          <div>
+            <div class="notice-box">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+              <div>
+                <strong>Department records not connected</strong>
+                Room totals and current availability are unavailable, not zero.
+              </div>
+            </div>
+            <p class="side-note">Only your own room-use requests are visible in your account.</p>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../../js/sidebar.js"></script>
+  <script src="../../js/api.js"></script>
+  <script src="../../js/common.js"></script>
+  <script src="../../js/dashboard.js"></script>
+</body>
+</html>
